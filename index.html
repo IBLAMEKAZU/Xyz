@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Course Crusher — Master Any Skill</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:ital,wght@0,400;0,600;0,700;1,400;1,700&family=Barlow:ital,wght@0,300;0,400;1,600;1,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0a0a;
+  --bg2: #111111;
+  --bg3: #1a1a1a;
+  --card: #141414;
+  --accent: #8B1A1A;
+  --accent2: #b02020;
+  --accent3: #d42626;
+  --gold: #c8a96e;
+  --white: #f5f0eb;
+  --muted: #888;
+  --border: rgba(139,26,26,0.25);
+  --font-display: 'Bebas Neue', sans-serif;
+  --font-head: 'Barlow Condensed', sans-serif;
+  --font-body: 'Barlow', sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--white);font-family:var(--font-body);overflow-x:hidden}
+
+/* CURSOR */
+body{cursor:none}
+#cursor{position:fixed;width:12px;height:12px;background:var(--accent3);border-radius:50%;pointer-events:none;z-index:9999;transition:transform .1s;mix-blend-mode:difference}
+#cursor-ring{position:fixed;width:36px;height:36px;border:1.5px solid var(--accent3);border-radius:50%;pointer-events:none;z-index:9998;transition:transform .12s, opacity .2s;mix-blend-mode:difference;opacity:.6}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:#0a0a0a}
+::-webkit-scrollbar-thumb{background:var(--accent)}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:0 5%;display:flex;align-items:center;justify-content:space-between;height:68px;background:rgba(10,10,10,.85);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);transition:all .3s}
+.nav-logo{font-family:var(--font-display);font-size:2rem;letter-spacing:3px;color:var(--white)}
+.nav-logo span{color:var(--accent3)}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{font-family:var(--font-head);font-size:.95rem;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color .2s;position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;background:var(--accent3);transition:width .3s}
+.nav-links a:hover{color:var(--white)}
+.nav-links a:hover::after{width:100%}
+.nav-cta{font-family:var(--font-head);font-weight:700;font-size:.9rem;letter-spacing:2px;text-transform:uppercase;background:var(--accent);color:var(--white);border:none;padding:.6rem 1.6rem;cursor:pointer;clip-path:polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%);transition:all .2s}
+.nav-cta:hover{background:var(--accent3)}
+
+/* HERO */
+#hero{min-height:100vh;display:flex;align-items:center;padding:0 5%;position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;z-index:0}
+.hero-bg-img{position:absolute;right:0;top:0;width:55%;height:100%;object-fit:cover;opacity:.15;filter:grayscale(.5)}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(to right, #0a0a0a 40%, transparent 100%)}
+.hero-grain{position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");opacity:.4}
+.hero-content{position:relative;z-index:1;max-width:700px}
+.hero-badge{font-family:var(--font-head);font-size:.8rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--accent3);margin-bottom:1.2rem;display:flex;align-items:center;gap:.6rem}
+.hero-badge::before{content:'';width:30px;height:2px;background:var(--accent3)}
+.hero-title{font-family:var(--font-display);font-size:clamp(4rem,9vw,8rem);line-height:.95;letter-spacing:2px;margin-bottom:1.5rem}
+.hero-title em{color:var(--accent3);font-style:italic}
+.hero-subtitle{font-family:var(--font-head);font-size:1.2rem;font-weight:400;font-style:italic;color:var(--muted);max-width:480px;margin-bottom:2.5rem;line-height:1.6}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap}
+.btn-primary{font-family:var(--font-head);font-weight:700;font-size:1rem;letter-spacing:2px;text-transform:uppercase;background:var(--accent);color:var(--white);border:none;padding:.9rem 2.4rem;cursor:pointer;clip-path:polygon(10px 0%,100% 0%,calc(100% - 10px) 100%,0% 100%);transition:all .3s;text-decoration:none;display:inline-block}
+.btn-primary:hover{background:var(--accent3);transform:translateY(-2px)}
+.btn-secondary{font-family:var(--font-head);font-weight:700;font-size:1rem;letter-spacing:2px;text-transform:uppercase;background:transparent;color:var(--white);border:1.5px solid rgba(255,255,255,.2);padding:.9rem 2.4rem;cursor:pointer;transition:all .3s;text-decoration:none;display:inline-block}
+.btn-secondary:hover{border-color:var(--accent3);color:var(--accent3)}
+.hero-stats{display:flex;gap:3rem;margin-top:4rem;padding-top:2rem;border-top:1px solid var(--border)}
+.stat-item{text-align:center}
+.stat-num{font-family:var(--font-display);font-size:2.5rem;color:var(--accent3)}
+.stat-label{font-family:var(--font-head);font-size:.75rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-top:.2rem}
+
+/* SCROLL INDICATOR */
+.scroll-ind{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.5rem;z-index:1}
+.scroll-ind span{font-family:var(--font-head);font-size:.7rem;letter-spacing:3px;text-transform:uppercase;color:var(--muted)}
+.scroll-line{width:1px;height:50px;background:linear-gradient(to bottom,var(--accent3),transparent);animation:scrollAnim 2s infinite}
+@keyframes scrollAnim{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* SECTIONS */
+section{padding:6rem 5%}
+.section-label{font-family:var(--font-head);font-size:.8rem;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--accent3);margin-bottom:.8rem}
+.section-title{font-family:var(--font-display);font-size:clamp(2.5rem,5vw,4.5rem);letter-spacing:2px;margin-bottom:1rem}
+.section-sub{font-family:var(--font-head);font-size:1.1rem;font-style:italic;color:var(--muted);max-width:550px;line-height:1.7}
+
+/* CATEGORIES */
+#categories{background:var(--bg2)}
+.cat-strip{display:flex;gap:1rem;flex-wrap:wrap;margin-top:2.5rem}
+.cat-btn{font-family:var(--font-head);font-size:.85rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:.5rem 1.4rem;border:1.5px solid var(--border);background:transparent;color:var(--muted);cursor:pointer;transition:all .2s}
+.cat-btn:hover,.cat-btn.active{border-color:var(--accent3);color:var(--white);background:var(--accent)}
+
+/* COURSES GRID */
+#courses{background:var(--bg)}
+.courses-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:2rem;margin-top:3rem}
+.course-card{background:var(--card);border:1px solid var(--border);overflow:hidden;cursor:pointer;transition:transform .3s,box-shadow .3s;position:relative;opacity:0;transform:translateY(40px)}
+.course-card.visible{opacity:1;transform:translateY(0)}
+.course-card:hover{transform:translateY(-6px);box-shadow:0 20px 60px rgba(139,26,26,.3)}
+.card-thumb{position:relative;height:200px;overflow:hidden}
+.card-thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.course-card:hover .card-thumb img{transform:scale(1.07)}
+.card-badge{position:absolute;top:12px;left:12px;font-family:var(--font-head);font-size:.7rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;background:var(--accent);color:var(--white);padding:.3rem .8rem}
+.card-body{padding:1.4rem}
+.card-cat{font-family:var(--font-head);font-size:.75rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--accent3);margin-bottom:.5rem}
+.card-title{font-family:var(--font-head);font-size:1.3rem;font-weight:700;font-style:italic;margin-bottom:.6rem;line-height:1.3}
+.card-desc{font-size:.88rem;color:var(--muted);line-height:1.6;margin-bottom:1rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card-meta{display:flex;gap:1.2rem;margin-bottom:1.2rem}
+.meta-item{font-family:var(--font-head);font-size:.8rem;color:var(--muted);display:flex;align-items:center;gap:.3rem}
+.meta-item i{color:var(--accent3)}
+.card-footer{display:flex;align-items:center;justify-content:space-between;padding-top:1rem;border-top:1px solid var(--border)}
+.price-block{display:flex;flex-direction:column}
+.price-main{font-family:var(--font-display);font-size:1.6rem;color:var(--white)}
+.price-old{font-family:var(--font-head);font-size:.85rem;color:var(--muted);text-decoration:line-through}
+.btn-view{font-family:var(--font-head);font-size:.8rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;background:var(--accent);color:var(--white);border:none;padding:.5rem 1.2rem;cursor:pointer;clip-path:polygon(6px 0%,100% 0%,calc(100% - 6px) 100%,0% 100%);transition:all .2s}
+.btn-view:hover{background:var(--accent3)}
+
+/* ABOUT SECTION */
+#about{background:var(--bg2);overflow:hidden}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;margin-top:3rem}
+.about-img-wrap{position:relative}
+.about-img{width:100%;height:500px;object-fit:cover;filter:grayscale(.3)}
+.about-accent-box{position:absolute;bottom:-20px;right:-20px;background:var(--accent);padding:2rem;font-family:var(--font-display);text-align:center}
+.about-accent-box .num{font-size:3rem;line-height:1}
+.about-accent-box .lbl{font-family:var(--font-head);font-size:.8rem;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.7)}
+.about-features{display:flex;flex-direction:column;gap:1rem;margin-top:2rem}
+.feat-row{display:flex;align-items:center;gap:1rem;padding:.8rem;border-left:3px solid var(--accent)}
+.feat-icon{font-size:1.2rem;width:36px;text-align:center;color:var(--accent3)}
+.feat-text{font-family:var(--font-head);font-size:1rem;font-style:italic;color:var(--muted)}
+
+/* TESTIMONIALS */
+#testimonials{background:var(--bg)}
+.test-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.5rem;margin-top:3rem}
+.test-card{background:var(--card);border:1px solid var(--border);padding:1.8rem;opacity:0;transform:translateY(30px);transition:opacity .5s,transform .5s}
+.test-card.visible{opacity:1;transform:translateY(0)}
+.test-stars{color:var(--gold);font-size:1rem;margin-bottom:1rem;letter-spacing:3px}
+.test-text{font-family:var(--font-body);font-style:italic;color:var(--muted);line-height:1.7;margin-bottom:1.2rem;font-size:.95rem}
+.test-author{display:flex;align-items:center;gap:.8rem}
+.test-avatar{width:40px;height:40px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:1.2rem;color:var(--white)}
+.test-name{font-family:var(--font-head);font-weight:700;font-size:.9rem}
+.test-course{font-family:var(--font-head);font-size:.75rem;color:var(--accent3);letter-spacing:1px}
+
+/* SELL SECTION */
+#sell{background:linear-gradient(135deg,var(--accent) 0%,#300 100%);position:relative;overflow:hidden}
+#sell::before{content:'SELL';position:absolute;right:-2%;top:50%;transform:translateY(-50%);font-family:var(--font-display);font-size:20rem;color:rgba(255,255,255,.03);line-height:1;pointer-events:none}
+.sell-inner{display:flex;align-items:center;justify-content:space-between;gap:3rem;flex-wrap:wrap}
+.sell-text{max-width:500px}
+.sell-text .section-label{color:var(--gold)}
+.sell-text .section-title{color:var(--white)}
+.sell-text .section-sub{color:rgba(255,255,255,.65)}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:2000;display:none;align-items:center;justify-content:center;padding:1rem;backdrop-filter:blur(6px)}
+.modal-overlay.open{display:flex}
+.modal{background:var(--bg2);border:1px solid var(--border);max-width:700px;width:100%;max-height:90vh;overflow-y:auto;position:relative;animation:modalIn .4s cubic-bezier(.175,.885,.32,1.275)}
+@keyframes modalIn{from{opacity:0;transform:scale(.85) translateY(20px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.modal-close{position:absolute;top:1rem;right:1rem;background:transparent;border:none;color:var(--muted);font-size:1.5rem;cursor:pointer;z-index:1;width:32px;height:32px;display:flex;align-items:center;justify-content:center;transition:color .2s}
+.modal-close:hover{color:var(--accent3)}
+.modal-hero{height:220px;position:relative;overflow:hidden}
+.modal-hero img{width:100%;height:100%;object-fit:cover;filter:brightness(.5)}
+.modal-hero-text{position:absolute;bottom:1.5rem;left:1.5rem}
+.modal-hero-cat{font-family:var(--font-head);font-size:.8rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--accent3);margin-bottom:.4rem}
+.modal-hero-title{font-family:var(--font-display);font-size:2.2rem;line-height:1}
+.modal-body{padding:2rem}
+.modal-desc{font-size:.95rem;color:var(--muted);line-height:1.7;margin-bottom:1.5rem}
+.modal-features{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-bottom:1.5rem}
+.modal-feat{font-family:var(--font-head);font-size:.9rem;color:var(--white);display:flex;align-items:center;gap:.5rem}
+.modal-feat::before{content:'✓';color:var(--accent3);font-weight:700}
+.modal-price-row{display:flex;align-items:center;justify-content:space-between;padding:1.2rem 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin-bottom:1.5rem}
+.modal-price{font-family:var(--font-display);font-size:2.5rem;color:var(--accent3)}
+.modal-price-old{font-family:var(--font-head);font-size:1rem;color:var(--muted);text-decoration:line-through}
+
+/* FORM */
+.form-section{margin-top:1rem}
+.form-title{font-family:var(--font-head);font-size:1.1rem;font-weight:700;font-style:italic;letter-spacing:1px;margin-bottom:1rem;color:var(--muted)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.form-group{display:flex;flex-direction:column;gap:.4rem}
+.form-group.full{grid-column:1/-1}
+.form-label{font-family:var(--font-head);font-size:.8rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
+.form-input,.form-textarea,.form-select{background:var(--bg3);border:1px solid var(--border);color:var(--white);padding:.7rem 1rem;font-family:var(--font-body);font-size:.9rem;outline:none;transition:border .2s;width:100%}
+.form-input:focus,.form-textarea:focus,.form-select:focus{border-color:var(--accent3)}
+.form-textarea{resize:vertical;min-height:100px}
+.form-select option{background:var(--bg3)}
+
+/* PAYMENT STEP */
+.payment-step{background:var(--bg3);border:1px solid var(--border);padding:1.5rem;margin-top:1rem;text-align:center;display:none}
+.payment-step.active{display:block}
+.upi-id{font-family:var(--font-display);font-size:1.8rem;color:var(--accent3);letter-spacing:2px;margin:1rem 0}
+.upi-amount{font-family:var(--font-head);font-size:1.1rem;font-style:italic;color:var(--muted)}
+.upi-note{font-family:var(--font-head);font-size:.85rem;color:var(--gold);margin-top:.8rem;font-style:italic}
+.upi-apps{display:flex;gap:1rem;justify-content:center;margin-top:1.5rem;flex-wrap:wrap}
+.upi-app-btn{font-family:var(--font-head);font-size:.85rem;font-weight:700;letter-spacing:1px;padding:.5rem 1.2rem;border:1.5px solid var(--border);background:transparent;color:var(--white);cursor:pointer;text-decoration:none;transition:all .2s}
+.upi-app-btn:hover{border-color:var(--accent3);color:var(--accent3)}
+
+/* SELL MODAL */
+.step-indicator{display:flex;gap:.5rem;margin-bottom:2rem}
+.step-dot{width:8px;height:8px;background:var(--border);flex:1;height:3px;transition:background .3s}
+.step-dot.active{background:var(--accent3)}
+.step-panel{display:none}
+.step-panel.active{display:block}
+
+/* FOOTER */
+footer{background:var(--bg2);border-top:1px solid var(--border);padding:4rem 5% 2rem}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;margin-bottom:3rem}
+.footer-brand .nav-logo{font-size:2.2rem;display:block;margin-bottom:1rem}
+.footer-desc{font-size:.9rem;color:var(--muted);line-height:1.7;max-width:260px}
+.footer-col-title{font-family:var(--font-head);font-size:.8rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--accent3);margin-bottom:1rem}
+.footer-links{list-style:none;display:flex;flex-direction:column;gap:.6rem}
+.footer-links a{font-size:.9rem;color:var(--muted);text-decoration:none;transition:color .2s}
+.footer-links a:hover{color:var(--white)}
+.footer-bottom{display:flex;align-items:center;justify-content:space-between;padding-top:2rem;border-top:1px solid var(--border)}
+.footer-copy{font-family:var(--font-head);font-size:.8rem;color:var(--muted)}
+.social-links{display:flex;gap:1rem}
+.social-link{width:36px;height:36px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--muted);text-decoration:none;font-size:.9rem;transition:all .2s}
+.social-link:hover{border-color:var(--accent3);color:var(--accent3)}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.anim-fade-up{animation:fadeUp .8s ease forwards}
+.anim-delay-1{animation-delay:.1s;opacity:0}
+.anim-delay-2{animation-delay:.2s;opacity:0}
+.anim-delay-3{animation-delay:.3s;opacity:0}
+.anim-delay-4{animation-delay:.4s;opacity:0}
+.anim-delay-5{animation-delay:.5s;opacity:0}
+
+/* MARQUEE */
+.marquee-wrap{overflow:hidden;background:var(--accent);padding:.7rem 0}
+.marquee-track{display:flex;width:max-content;animation:marquee 20s linear infinite}
+.marquee-item{font-family:var(--font-display);font-size:1rem;letter-spacing:4px;color:rgba(255,255,255,.8);padding:0 2rem;white-space:nowrap}
+.marquee-sep{color:var(--gold);margin:0 .5rem}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* LOADING */
+#loader{position:fixed;inset:0;background:var(--bg);z-index:9999;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:1rem;transition:opacity .5s}
+#loader.hidden{opacity:0;pointer-events:none}
+.loader-logo{font-family:var(--font-display);font-size:3rem;letter-spacing:4px}
+.loader-logo span{color:var(--accent3)}
+.loader-bar{width:200px;height:3px;background:var(--bg3);overflow:hidden}
+.loader-fill{height:100%;background:linear-gradient(to right,var(--accent),var(--accent3));animation:load 1.2s ease forwards}
+@keyframes load{from{width:0}to{width:100%}}
+
+/* TOAST */
+.toast{position:fixed;bottom:2rem;right:2rem;background:var(--card);border:1px solid var(--accent);padding:1rem 1.5rem;z-index:9999;font-family:var(--font-head);font-size:.9rem;transform:translateX(200%);transition:transform .3s;max-width:320px;border-left:4px solid var(--accent3)}
+.toast.show{transform:translateX(0)}
+
+/* FAQ */
+#faq{background:var(--bg2)}
+.faq-list{margin-top:2rem;display:flex;flex-direction:column;gap:.5rem}
+.faq-item{border:1px solid var(--border);overflow:hidden}
+.faq-q{width:100%;background:transparent;border:none;color:var(--white);text-align:left;padding:1.2rem 1.5rem;font-family:var(--font-head);font-size:1rem;font-style:italic;cursor:pointer;display:flex;justify-content:space-between;align-items:center;transition:background .2s}
+.faq-q:hover{background:rgba(139,26,26,.1)}
+.faq-q .faq-arrow{color:var(--accent3);transition:transform .3s;font-size:1.2rem}
+.faq-q.open .faq-arrow{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .4s ease,padding .3s}
+.faq-a.open{max-height:200px;padding:0 1.5rem 1.2rem}
+.faq-a p{font-size:.9rem;color:var(--muted);line-height:1.7}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .nav-links{display:none}
+  .about-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .form-grid{grid-template-columns:1fr}
+  .hero-stats{gap:1.5rem}
+  .sell-inner{flex-direction:column}
+  .modal-features{grid-template-columns:1fr}
+  nav{padding:0 4%}
+  section{padding:4rem 4%}
+}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-logo">COURSE <span>CRUSHER</span></div>
+  <div class="loader-bar"><div class="loader-fill"></div></div>
+</div>
+
+<!-- CURSOR -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <span class="nav-logo">COURSE <span>CRUSHER</span></span>
+  <ul class="nav-links">
+    <li><a href="#courses">Courses</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ul>
+  <button class="nav-cta" onclick="openSellModal()">Sell Your Course</button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg">
+    <img class="hero-bg-img" src="https://images.unsplash.com/photo-1502920917128-1aa500764cbd?w=1200" alt="">
+    <div class="hero-overlay"></div>
+    <div class="hero-grain"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge anim-fade-up">INDIA'S BOLDEST COURSE PLATFORM</div>
+    <h1 class="hero-title anim-fade-up anim-delay-1">CRUSH<br>EVERY<br><em>SKILL</em></h1>
+    <p class="hero-subtitle anim-fade-up anim-delay-2">Expert-led courses in Photography, Video, Design & more. Learn from the best, get certified, and crush your goals.</p>
+    <div class="hero-btns anim-fade-up anim-delay-3">
+      <a href="#courses" class="btn-primary">Explore Courses</a>
+      <button class="btn-secondary" onclick="openSellModal()">Sell Your Course →</button>
+    </div>
+    <div class="hero-stats anim-fade-up anim-delay-4">
+      <div class="stat-item"><div class="stat-num" id="stat-students">20K+</div><div class="stat-label">Students</div></div>
+      <div class="stat-item"><div class="stat-num" id="stat-courses">50+</div><div class="stat-label">Courses</div></div>
+      <div class="stat-item"><div class="stat-num">95%</div><div class="stat-label">Satisfaction</div></div>
+    </div>
+  </div>
+  <div class="scroll-ind"><span>SCROLL</span><div class="scroll-line"></div></div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track" id="marqueeTrack"></div>
+</div>
+
+<!-- CATEGORIES + COURSES -->
+<section id="categories">
+  <div class="section-label">EXPLORE</div>
+  <h2 class="section-title">OUR COURSES</h2>
+  <p class="section-sub">From beginners to pros — find your perfect course and start crushing it today.</p>
+  <div class="cat-strip" id="catStrip">
+    <button class="cat-btn active" data-cat="all" onclick="filterCourses('all',this)">ALL</button>
+  </div>
+</section>
+
+<section id="courses" style="padding-top:0">
+  <div class="courses-grid" id="coursesGrid">
+    <div style="color:var(--muted);font-family:var(--font-head);font-style:italic">Loading courses...</div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-img-wrap">
+      <img class="about-img" src="https://images.unsplash.com/photo-1452780212940-6f5c0d14d848?w=600" alt="Photography course">
+      <div class="about-accent-box">
+        <div class="num">3K+</div>
+        <div class="lbl">Students Trained</div>
+      </div>
+    </div>
+    <div>
+      <div class="section-label">WHO WE ARE</div>
+      <h2 class="section-title">PRO LEARNING,<br>REAL RESULTS</h2>
+      <p class="section-sub">Course Crusher connects passionate learners with expert instructors. Every course is designed for real-world impact.</p>
+      <div class="about-features">
+        <div class="feat-row"><span class="feat-icon">📹</span><span class="feat-text">HD Video Lessons with Downloadable Resources</span></div>
+        <div class="feat-row"><span class="feat-icon">🏆</span><span class="feat-text">Industry-Recognized Certificate on Completion</span></div>
+        <div class="feat-row"><span class="feat-icon">🔄</span><span class="feat-text">Lifetime Access to All Course Content</span></div>
+        <div class="feat-row"><span class="feat-icon">💬</span><span class="feat-text">Community Support & Live Q&A Sessions</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="section-label">STUDENT REVIEWS</div>
+  <h2 class="section-title">WHAT THEY SAY</h2>
+  <div class="test-grid">
+    <div class="test-card"><div class="test-stars">★★★★★</div><p class="test-text">"This course completely transformed how I shoot. The landscape module alone is worth every rupee."</p><div class="test-author"><div class="test-avatar">A</div><div><div class="test-name">Arjun Sharma</div><div class="test-course">Photography Mastery</div></div></div></div>
+    <div class="test-card"><div class="test-stars">★★★★★</div><p class="test-text">"I started getting paid gigs within 2 weeks of finishing the mobile photography course. Incredible value!"</p><div class="test-author"><div class="test-avatar">P</div><div><div class="test-name">Priya Mehta</div><div class="test-course">Mobile Photography</div></div></div></div>
+    <div class="test-card"><div class="test-stars">★★★★★</div><p class="test-text">"The video editing techniques I learned here are used by professional YouTubers. My channel exploded after this."</p><div class="test-author"><div class="test-avatar">R</div><div><div class="test-name">Rahul Verma</div><div class="test-course">Video Editing Pro</div></div></div></div>
+    <div class="test-card"><div class="test-stars">★★★★☆</div><p class="test-text">"Great structured content and the instructor is very responsive. Highly recommend for beginners."</p><div class="test-author"><div class="test-avatar">S</div><div><div class="test-name">Sneha Kapoor</div><div class="test-course">Photography Mastery</div></div></div></div>
+  </div>
+</section>
+
+<!-- SELL SECTION -->
+<section id="sell">
+  <div class="sell-inner">
+    <div class="sell-text">
+      <div class="section-label">FOR CREATORS</div>
+      <h2 class="section-title">SELL YOUR<br>OWN COURSE</h2>
+      <p class="section-sub">Got knowledge to share? List your course on Course Crusher and reach thousands of eager learners. We handle the platform — you keep the profits.</p>
+    </div>
+    <button class="btn-primary" style="font-size:1.1rem;padding:1.1rem 2.8rem" onclick="openSellModal()">START SELLING →</button>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="section-label">GOT QUESTIONS?</div>
+  <h2 class="section-title">FAQ</h2>
+  <div class="faq-list">
+    <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">How do I access my course after purchase? <span class="faq-arrow">+</span></button><div class="faq-a"><p>After completing your payment, we will send your course login credentials to your email within a few hours. Check your inbox and spam folder.</p></div></div>
+    <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Is there a refund policy? <span class="faq-arrow">+</span></button><div class="faq-a"><p>We offer a 7-day money back guarantee if you're not satisfied with the course content. Contact us within 7 days of purchase.</p></div></div>
+    <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Can I access courses on mobile? <span class="faq-arrow">+</span></button><div class="faq-a"><p>Yes! All our courses are fully mobile-responsive and can be accessed from any device — phone, tablet, or desktop.</p></div></div>
+    <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">How do I sell my course on Course Crusher? <span class="faq-arrow">+</span></button><div class="faq-a"><p>Click "Sell Your Course" and fill out the form. There's a small monthly or yearly service charge. Once approved, your course goes live automatically.</p></div></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <span class="nav-logo">COURSE <span style="color:var(--accent3)">CRUSHER</span></span>
+      <p class="footer-desc">India's boldest online learning platform. Expert courses, real skills, and unstoppable results.</p>
+    </div>
+    <div><div class="footer-col-title">COURSES</div><ul class="footer-links"><li><a href="#courses">Photography</a></li><li><a href="#courses">Video Editing</a></li><li><a href="#courses">Mobile Camera</a></li></ul></div>
+    <div><div class="footer-col-title">COMPANY</div><ul class="footer-links"><li><a href="#about">About Us</a></li><li><a href="#sell">Sell a Course</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+    <div><div class="footer-col-title">SUPPORT</div><ul class="footer-links"><li><a href="mailto:admin@coursecrusher.com">Contact Us</a></li><li><a href="#">Privacy Policy</a></li><li><a href="#">Terms of Service</a></li></ul></div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2024 Course Crusher. All Rights Reserved.</div>
+    <div class="social-links">
+      <a class="social-link" href="#">in</a>
+      <a class="social-link" href="#">ig</a>
+      <a class="social-link" href="#">yt</a>
+      <a class="social-link" href="#">tw</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ==================== MODALS ==================== -->
+
+<!-- COURSE DETAIL MODAL -->
+<div class="modal-overlay" id="courseModal">
+  <div class="modal" id="courseModalInner">
+    <button class="modal-close" onclick="closeModal('courseModal')">×</button>
+    <div class="modal-hero"><img id="modalThumb" src="" alt=""><div class="modal-hero-text"><div class="modal-hero-cat" id="modalCat"></div><div class="modal-hero-title" id="modalTitle"></div></div></div>
+    <div class="modal-body">
+      <p class="modal-desc" id="modalDesc"></p>
+      <div class="modal-features" id="modalFeatures"></div>
+      <div class="modal-price-row">
+        <div><div class="modal-price" id="modalPrice"></div><div class="modal-price-old" id="modalPriceOld"></div></div>
+        <div><span id="modalMeta" style="font-family:var(--font-head);font-style:italic;color:var(--muted)"></span></div>
+      </div>
+      <div class="form-section" id="buyFormSection">
+        <div class="form-title">ENTER YOUR DETAILS TO BUY THIS COURSE</div>
+        <div class="form-grid">
+          <div class="form-group"><label class="form-label">Full Name</label><input class="form-input" id="buyName" placeholder="Your full name" type="text"></div>
+          <div class="form-group"><label class="form-label">Email</label><input class="form-input" id="buyEmail" placeholder="your@email.com" type="email"></div>
+          <div class="form-group full"><label class="form-label">Phone Number</label><input class="form-input" id="buyPhone" placeholder="+91 98765 43210" type="tel"></div>
+        </div>
+        <button class="btn-primary" style="width:100%;margin-top:1.2rem;font-size:1rem" onclick="initiatePurchase()">PROCEED TO PAYMENT →</button>
+      </div>
+      <div class="payment-step" id="paymentStep">
+        <div class="form-title" style="color:var(--accent3)">✓ ALMOST THERE! COMPLETE YOUR PAYMENT</div>
+        <div class="upi-id" id="payUpiId"></div>
+        <div class="upi-amount" id="payAmount"></div>
+        <div class="upi-note">Please send the exact amount and use your name as reference.</div>
+        <div class="upi-apps">
+          <a class="upi-app-btn" id="gpayLink" href="#" target="_blank">📱 Google Pay</a>
+          <a class="upi-app-btn" id="phonepeLink" href="#" target="_blank">📲 PhonePe</a>
+          <a class="upi-app-btn" id="paytmLink" href="#" target="_blank">💳 Paytm</a>
+          <a class="upi-app-btn" id="bhimLink" href="#" target="_blank">🏦 BHIM UPI</a>
+        </div>
+        <div style="margin-top:1.5rem;font-family:var(--font-head);font-size:.85rem;color:var(--muted)">After payment, <strong style="color:var(--white)">check your email</strong> — your course details will be sent there within a few hours.</div>
+        <button class="btn-primary" style="margin-top:1rem" onclick="closeModal('courseModal')">DONE — CHECK MY EMAIL</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SELL COURSE MODAL -->
+<div class="modal-overlay" id="sellModal">
+  <div class="modal" id="sellModalInner" style="max-width:600px">
+    <button class="modal-close" onclick="closeModal('sellModal')">×</button>
+    <div style="padding:2rem">
+      <div class="section-label">BECOME AN INSTRUCTOR</div>
+      <h2 style="font-family:var(--font-display);font-size:2.2rem;margin-bottom:1.5rem">SELL YOUR COURSE</h2>
+      <div class="step-indicator" id="sellSteps"></div>
+
+      <!-- STEP 1: Course Info -->
+      <div class="step-panel active" id="sellStep1">
+        <div class="form-title">STEP 1 — COURSE DETAILS</div>
+        <div class="form-grid">
+          <div class="form-group full"><label class="form-label">Course Name</label><input class="form-input" id="sCourseName" placeholder="e.g. Digital Marketing Mastery" type="text"></div>
+          <div class="form-group full"><label class="form-label">Course Description</label><textarea class="form-textarea" id="sCourseDetails" placeholder="Describe what students will learn..."></textarea></div>
+          <div class="form-group full"><label class="form-label">Course Price (₹)</label><input class="form-input" id="sCoursePrice" placeholder="e.g. 2999" type="number"></div>
+        </div>
+        <button class="btn-primary" style="margin-top:1rem;width:100%" onclick="sellNext(2)">NEXT STEP →</button>
+      </div>
+
+      <!-- STEP 2: Your Info -->
+      <div class="step-panel" id="sellStep2">
+        <div class="form-title">STEP 2 — YOUR BASIC INFO</div>
+        <div class="form-grid">
+          <div class="form-group"><label class="form-label">Your Name</label><input class="form-input" id="sName" placeholder="Full Name" type="text"></div>
+          <div class="form-group"><label class="form-label">Email</label><input class="form-input" id="sEmail" placeholder="your@email.com" type="email"></div>
+          <div class="form-group full"><label class="form-label">Phone</label><input class="form-input" id="sPhone" placeholder="+91 9876543210" type="tel"></div>
+        </div>
+        <div style="display:flex;gap:1rem;margin-top:1rem">
+          <button class="btn-secondary" style="flex:1" onclick="sellNext(1)">← BACK</button>
+          <button class="btn-primary" style="flex:2" onclick="sellNext(3)">NEXT STEP →</button>
+        </div>
+      </div>
+
+      <!-- STEP 3: UPI + Plan -->
+      <div class="step-panel" id="sellStep3">
+        <div class="form-title">STEP 3 — PAYMENT DETAILS</div>
+        <div class="form-grid">
+          <div class="form-group full"><label class="form-label">Your UPI ID (where you receive payments)</label><input class="form-input" id="sUpi" placeholder="yourname@upi" type="text"></div>
+          <div class="form-group full"><label class="form-label">Choose Plan</label>
+            <select class="form-select" id="sPlan" onchange="updateServiceCharge()">
+              <option value="monthly">Monthly Plan</option>
+              <option value="yearly">Yearly Plan</option>
+            </select>
+          </div>
+        </div>
+        <div style="background:var(--bg3);border:1px solid var(--border);padding:1rem;margin-top:1rem;font-family:var(--font-head)">
+          <div style="font-size:.8rem;letter-spacing:2px;text-transform:uppercase;color:var(--muted)">SERVICE CHARGE</div>
+          <div style="font-size:1.8rem;color:var(--accent3);font-family:var(--font-display)" id="serviceChargeDisplay">₹299</div>
+          <div style="font-size:.85rem;color:var(--muted);font-style:italic">Pay to: <span id="serviceUpiDisplay" style="color:var(--white)">coursecrusher@upi</span></div>
+        </div>
+        <div style="display:flex;gap:1rem;margin-top:1rem">
+          <button class="btn-secondary" style="flex:1" onclick="sellNext(2)">← BACK</button>
+          <button class="btn-primary" style="flex:2" onclick="sellNext(4)">PROCEED TO PAY →</button>
+        </div>
+      </div>
+
+      <!-- STEP 4: Payment -->
+      <div class="step-panel" id="sellStep4">
+        <div class="form-title">STEP 4 — PAY SERVICE CHARGE</div>
+        <div style="text-align:center;padding:1rem 0">
+          <div style="font-family:var(--font-head);font-size:.85rem;color:var(--muted);margin-bottom:.5rem">PAY SERVICE CHARGE TO</div>
+          <div class="upi-id" id="serviceUpiPay"></div>
+          <div class="upi-amount" id="serviceAmountPay"></div>
+          <div class="upi-apps" style="margin-top:1rem">
+            <a class="upi-app-btn" id="sGpayLink" href="#" target="_blank">📱 Google Pay</a>
+            <a class="upi-app-btn" id="sPhonepeLink" href="#" target="_blank">📲 PhonePe</a>
+            <a class="upi-app-btn" id="sPaytmLink" href="#" target="_blank">💳 Paytm</a>
+          </div>
+          <div style="margin-top:1rem;font-family:var(--font-head);font-size:.8rem;color:var(--muted)">After payment, click submit. We will review and activate your course within 24 hours.</div>
+        </div>
+        <div style="display:flex;gap:1rem;margin-top:1rem">
+          <button class="btn-secondary" style="flex:1" onclick="sellNext(3)">← BACK</button>
+          <button class="btn-primary" style="flex:2" onclick="submitSellRequest()">SUBMIT REQUEST ✓</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── INIT ──────────────────────────────────────────────────────────────────────
+const API = '';
+let allCourses = [];
+let currentCourse = null;
+let publicSettings = {};
+
+window.addEventListener('load', async () => {
+  setTimeout(() => document.getElementById('loader').classList.add('hidden'), 1400);
+  await loadSettings();
+  await loadCourses();
+  initCursor();
+  initScrollAnimations();
+  initMarquee();
+});
+
+async function loadSettings() {
+  try {
+    const r = await fetch(`${API}/api/settings/public`);
+    publicSettings = await r.json();
+    document.getElementById('serviceUpiDisplay').textContent = publicSettings.service_charge_upi || 'coursecrusher@upi';
+    document.getElementById('serviceChargeDisplay').textContent = '₹' + (publicSettings.service_charge_monthly || 299);
+    document.getElementById('serviceUpiPay').textContent = publicSettings.service_charge_upi || 'coursecrusher@upi';
+    document.getElementById('serviceAmountPay').textContent = '₹' + (publicSettings.service_charge_monthly || 299);
+  } catch(e) {}
+}
+
+// ── COURSES ───────────────────────────────────────────────────────────────────
+async function loadCourses() {
+  try {
+    const r = await fetch(`${API}/api/courses`);
+    allCourses = await r.json();
+    renderCategories();
+    renderCourses(allCourses);
+    document.getElementById('stat-courses').textContent = allCourses.length + '+';
+  } catch(e) {
+    document.getElementById('coursesGrid').innerHTML = '<div style="color:var(--muted);font-family:var(--font-head);font-style:italic;grid-column:1/-1">Unable to load courses. Please start the server.</div>';
+  }
+}
+
+function renderCategories() {
+  const cats = ['all', ...new Set(allCourses.map(c => c.category))];
+  const strip = document.getElementById('catStrip');
+  strip.innerHTML = cats.map(c => `<button class="cat-btn ${c==='all'?'active':''}" data-cat="${c}" onclick="filterCourses('${c}',this)">${c.toUpperCase()}</button>`).join('');
+}
+
+function filterCourses(cat, btn) {
+  document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const filtered = cat === 'all' ? allCourses : allCourses.filter(c => c.category === cat);
+  renderCourses(filtered);
+}
+
+function renderCourses(courses) {
+  const grid = document.getElementById('coursesGrid');
+  if (!courses.length) { grid.innerHTML = '<div style="color:var(--muted);font-family:var(--font-head);font-style:italic;grid-column:1/-1;padding:3rem 0">No courses found in this category.</div>'; return; }
+  grid.innerHTML = courses.map((c,i) => `
+    <div class="course-card" style="transition-delay:${i*60}ms" onclick="openCourse('${c.id}')">
+      <div class="card-thumb">
+        <img src="${c.thumbnail}" alt="${c.title}" loading="lazy">
+        <span class="card-badge">${Math.round((1 - c.price/c.original_price)*100)}% OFF</span>
+      </div>
+      <div class="card-body">
+        <div class="card-cat">${c.category}</div>
+        <div class="card-title">${c.title}</div>
+        <p class="card-desc">${c.description}</p>
+        <div class="card-meta">
+          <span class="meta-item"><i>⏱</i> ${c.duration}</span>
+          <span class="meta-item"><i>📚</i> ${c.lessons} Lessons</span>
+          <span class="meta-item"><i>👁</i> ${c.views || 0} views</span>
+        </div>
+        <div class="card-footer">
+          <div class="price-block">
+            <span class="price-main">₹${c.price.toLocaleString('en-IN')}</span>
+            <span class="price-old">₹${c.original_price.toLocaleString('en-IN')}</span>
+          </div>
+          <button class="btn-view">VIEW COURSE</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+  setTimeout(() => {
+    document.querySelectorAll('.course-card').forEach((card, i) => {
+      setTimeout(() => card.classList.add('visible'), i * 80);
+    });
+  }, 50);
+}
+
+// ── COURSE MODAL ──────────────────────────────────────────────────────────────
+async function openCourse(id) {
+  fetch(`${API}/api/course/${id}/view`, {method:'POST'});
+  const course = allCourses.find(c => c.id === id);
+  if (!course) return;
+  currentCourse = course;
+  document.getElementById('modalThumb').src = course.thumbnail;
+  document.getElementById('modalCat').textContent = course.category;
+  document.getElementById('modalTitle').textContent = course.title;
+  document.getElementById('modalDesc').textContent = course.description;
+  document.getElementById('modalPrice').textContent = '₹' + course.price.toLocaleString('en-IN');
+  document.getElementById('modalPriceOld').textContent = '₹' + course.original_price.toLocaleString('en-IN');
+  document.getElementById('modalMeta').textContent = course.duration + ' • ' + course.lessons + ' Lessons';
+  document.getElementById('modalFeatures').innerHTML = (course.features || []).map(f => `<div class="modal-feat">${f}</div>`).join('');
+  document.getElementById('buyFormSection').style.display = 'block';
+  document.getElementById('paymentStep').classList.remove('active');
+  document.getElementById('buyName').value = '';
+  document.getElementById('buyEmail').value = '';
+  document.getElementById('buyPhone').value = '';
+  openModal('courseModal');
+}
+
+async function initiatePurchase() {
+  const name = document.getElementById('buyName').value.trim();
+  const email = document.getElementById('buyEmail').value.trim();
+  const phone = document.getElementById('buyPhone').value.trim();
+  if (!name || !email || !phone) { showToast('Please fill all fields!'); return; }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showToast('Invalid email address!'); return; }
+  try {
+    const r = await fetch(`${API}/api/purchase`, {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({course_id: currentCourse.id, name, email, phone})
+    });
+    const d = await r.json();
+    if (d.ok) {
+      const upi = d.upi;
+      const amount = d.amount;
+      const note = encodeURIComponent(name + ' - ' + currentCourse.title);
+      const upiEncoded = encodeURIComponent(upi);
+      document.getElementById('payUpiId').textContent = upi;
+      document.getElementById('payAmount').textContent = '₹' + amount.toLocaleString('en-IN');
+      document.getElementById('gpayLink').href = `upi://pay?pa=${upiEncoded}&pn=CourseCrusher&am=${amount}&tn=${note}&cu=INR`;
+      document.getElementById('phonepeLink').href = `upi://pay?pa=${upiEncoded}&pn=CourseCrusher&am=${amount}&tn=${note}&cu=INR`;
+      document.getElementById('paytmLink').href = `upi://pay?pa=${upiEncoded}&pn=CourseCrusher&am=${amount}&tn=${note}&cu=INR`;
+      document.getElementById('bhimLink').href = `upi://pay?pa=${upiEncoded}&pn=CourseCrusher&am=${amount}&tn=${note}&cu=INR`;
+      document.getElementById('buyFormSection').style.display = 'none';
+      document.getElementById('paymentStep').classList.add('active');
+    }
+  } catch(e) {
+    showToast('Server not available — please contact admin');
+  }
+}
+
+// ── SELL MODAL ────────────────────────────────────────────────────────────────
+let currentSellStep = 1;
+const SELL_STEPS = 4;
+
+function openSellModal() {
+  currentSellStep = 1;
+  renderSellSteps();
+  document.querySelectorAll('.step-panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('sellStep1').classList.add('active');
+  openModal('sellModal');
+}
+
+function renderSellSteps() {
+  document.getElementById('sellSteps').innerHTML = Array.from({length:SELL_STEPS},(_,i) =>
+    `<div class="step-dot ${i+1<=currentSellStep?'active':''}"></div>`).join('');
+}
+
+function sellNext(step) {
+  // validation
+  if (step === 2) {
+    if (!document.getElementById('sCourseName').value.trim() ||
+        !document.getElementById('sCourseDetails').value.trim() ||
+        !document.getElementById('sCoursePrice').value) {
+      showToast('Please fill all course details!'); return;
+    }
+  }
+  if (step === 3) {
+    if (!document.getElementById('sName').value.trim() ||
+        !document.getElementById('sEmail').value.trim() ||
+        !document.getElementById('sPhone').value.trim()) {
+      showToast('Please fill your info!'); return;
+    }
+  }
+  if (step === 4) {
+    if (!document.getElementById('sUpi').value.trim()) {
+      showToast('Please enter your UPI ID!'); return;
+    }
+    updateServicePayLinks();
+  }
+  document.querySelectorAll('.step-panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('sellStep' + step).classList.add('active');
+  currentSellStep = step;
+  renderSellSteps();
+}
+
+function updateServiceCharge() {
+  const plan = document.getElementById('sPlan').value;
+  const charge = plan === 'monthly' ? publicSettings.service_charge_monthly : publicSettings.service_charge_yearly;
+  document.getElementById('serviceChargeDisplay').textContent = '₹' + (charge || (plan==='monthly'?299:2499));
+}
+
+function updateServicePayLinks() {
+  const plan = document.getElementById('sPlan').value;
+  const amount = plan === 'monthly' ? (publicSettings.service_charge_monthly || 299) : (publicSettings.service_charge_yearly || 2499);
+  const upi = publicSettings.service_charge_upi || 'coursecrusher@upi';
+  const name = encodeURIComponent(document.getElementById('sName').value.trim() + ' - Seller');
+  const upiEnc = encodeURIComponent(upi);
+  document.getElementById('serviceUpiPay').textContent = upi;
+  document.getElementById('serviceAmountPay').textContent = '₹' + amount;
+  document.getElementById('sGpayLink').href = `upi://pay?pa=${upiEnc}&pn=CourseCrusher&am=${amount}&tn=${name}&cu=INR`;
+  document.getElementById('sPhonepeLink').href = `upi://pay?pa=${upiEnc}&pn=CourseCrusher&am=${amount}&tn=${name}&cu=INR`;
+  document.getElementById('sPaytmLink').href = `upi://pay?pa=${upiEnc}&pn=CourseCrusher&am=${amount}&tn=${name}&cu=INR`;
+}
+
+async function submitSellRequest() {
+  const plan = document.getElementById('sPlan').value;
+  const serviceAmount = plan === 'monthly' ? (publicSettings.service_charge_monthly||299) : (publicSettings.service_charge_yearly||2499);
+  const payload = {
+    name: document.getElementById('sName').value,
+    email: document.getElementById('sEmail').value,
+    phone: document.getElementById('sPhone').value,
+    course_name: document.getElementById('sCourseName').value,
+    course_details: document.getElementById('sCourseDetails').value,
+    course_price: document.getElementById('sCoursePrice').value,
+    upi: document.getElementById('sUpi').value,
+    plan,
+    service_amount: serviceAmount
+  };
+  try {
+    const r = await fetch(`${API}/api/sell-request`, {
+      method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(payload)
+    });
+    const d = await r.json();
+    if (d.ok) {
+      closeModal('sellModal');
+      showToast('✓ Request submitted! We\'ll review and contact you within 24 hours.');
+    }
+  } catch(e) {
+    showToast('Server not available. Try again later.');
+  }
+}
+
+// ── UTILS ─────────────────────────────────────────────────────────────────────
+function openModal(id) {
+  document.getElementById(id).classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.querySelectorAll('.modal-overlay').forEach(o => o.addEventListener('click', e => { if(e.target === o) closeModal(o.id); }));
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3500);
+}
+
+function toggleFaq(btn) {
+  const isOpen = btn.classList.contains('open');
+  document.querySelectorAll('.faq-q').forEach(b => { b.classList.remove('open'); b.nextElementSibling.classList.remove('open'); });
+  if (!isOpen) { btn.classList.add('open'); btn.nextElementSibling.classList.add('open'); }
+}
+
+function initCursor() {
+  const c = document.getElementById('cursor');
+  const cr = document.getElementById('cursor-ring');
+  let mx=0,my=0,rx=0,ry=0;
+  document.addEventListener('mousemove', e => { mx=e.clientX; my=e.clientY; c.style.left=(mx-6)+'px'; c.style.top=(my-6)+'px'; });
+  function animRing() { rx+=(mx-rx)*.12; ry+=(my-ry)*.12; cr.style.left=(rx-18)+'px'; cr.style.top=(ry-18)+'px'; requestAnimationFrame(animRing); }
+  animRing();
+  document.querySelectorAll('a,button,.course-card,.faq-q').forEach(el => {
+    el.addEventListener('mouseenter', () => { c.style.transform='scale(2.5)'; cr.style.transform='scale(1.5)'; });
+    el.addEventListener('mouseleave', () => { c.style.transform='scale(1)'; cr.style.transform='scale(1)'; });
+  });
+}
+
+function initScrollAnimations() {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+  }, {threshold: 0.1});
+  document.querySelectorAll('.course-card,.test-card').forEach(el => observer.observe(el));
+
+  // Testimonial stagger
+  const testObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if(e.isIntersecting) {
+        const cards = e.target.querySelectorAll('.test-card');
+        cards.forEach((c,i) => setTimeout(() => c.classList.add('visible'), i*100));
+        testObs.unobserve(e.target);
+      }
+    });
+  }, {threshold: 0.1});
+  const testGrid = document.querySelector('.test-grid');
+  if(testGrid) testObs.observe(testGrid);
+}
+
+function initMarquee() {
+  const items = ['Photography','Video Editing','Mobile Camera','Digital Art','Music Production','3D Modeling','Web Design','Content Creation'];
+  const track = document.getElementById('marqueeTrack');
+  const html = items.map(i => `<span class="marquee-item">${i}<span class="marquee-sep">✦</span></span>`).join('');
+  track.innerHTML = html + html;
+}
+
+// Navbar scroll effect
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('navbar');
+  nav.style.background = window.scrollY > 50 ? 'rgba(10,10,10,.97)' : 'rgba(10,10,10,.85)';
+});
+</script>
+</body>
+</html>

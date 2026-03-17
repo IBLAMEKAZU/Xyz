@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Course Crusher — Admin Panel</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:ital,wght@0,400;0,600;0,700;1,400;1,700&family=Barlow:ital,wght@0,300;0,400;1,600;1,700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0a0a;--bg2:#111;--bg3:#1a1a1a;--card:#141414;--accent:#8B1A1A;--accent2:#b02020;--accent3:#d42626;--gold:#c8a96e;--white:#f5f0eb;--muted:#777;--green:#2ecc71;--blue:#3498db;--border:rgba(139,26,26,.2);--font-display:'Bebas Neue',sans-serif;--font-head:'Barlow Condensed',sans-serif;--font-body:'Barlow',sans-serif}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--white);font-family:var(--font-body);display:flex;min-height:100vh}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-thumb{background:var(--accent)}
+
+/* SIDEBAR */
+.sidebar{width:240px;background:var(--bg2);border-right:1px solid var(--border);display:flex;flex-direction:column;position:fixed;top:0;left:0;height:100vh;overflow-y:auto;z-index:100}
+.sb-logo{padding:1.5rem;font-family:var(--font-display);font-size:1.6rem;letter-spacing:2px;border-bottom:1px solid var(--border)}
+.sb-logo span{color:var(--accent3)}
+.sb-section{padding:.8rem 1rem .3rem;font-family:var(--font-head);font-size:.65rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--muted)}
+.sb-link{display:flex;align-items:center;gap:.8rem;padding:.7rem 1rem;font-family:var(--font-head);font-size:.9rem;font-weight:600;color:var(--muted);text-decoration:none;cursor:pointer;border:none;background:transparent;width:100%;text-align:left;transition:all .2s;letter-spacing:.5px}
+.sb-link:hover,.sb-link.active{color:var(--white);background:rgba(139,26,26,.15);border-right:3px solid var(--accent3)}
+.sb-link .icon{font-size:1rem;width:20px;text-align:center}
+.sb-badge{margin-left:auto;background:var(--accent);color:var(--white);font-size:.65rem;padding:.15rem .45rem;border-radius:10px;font-family:var(--font-head)}
+
+/* MAIN */
+.main{margin-left:240px;flex:1;min-height:100vh;display:flex;flex-direction:column}
+.topbar{background:var(--bg2);border-bottom:1px solid var(--border);padding:0 2rem;height:60px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50}
+.topbar-title{font-family:var(--font-display);font-size:1.5rem;letter-spacing:2px}
+.topbar-right{display:flex;align-items:center;gap:1rem}
+.admin-badge{font-family:var(--font-head);font-size:.75rem;letter-spacing:2px;text-transform:uppercase;background:var(--accent);padding:.3rem .8rem;color:var(--white)}
+.btn-logout{font-family:var(--font-head);font-size:.8rem;font-weight:700;letter-spacing:1px;background:transparent;border:1px solid var(--border);color:var(--muted);padding:.4rem .9rem;cursor:pointer;transition:all .2s}
+.btn-logout:hover{border-color:var(--accent3);color:var(--accent3)}
+
+.content{padding:2rem;flex:1;display:none}
+.content.active{display:block}
+
+/* STAT CARDS */
+.stats-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1.2rem;margin-bottom:2rem}
+.stat-card{background:var(--card);border:1px solid var(--border);padding:1.4rem;position:relative;overflow:hidden}
+.stat-card::before{content:'';position:absolute;top:0;left:0;width:3px;height:100%;background:var(--accent3)}
+.stat-label{font-family:var(--font-head);font-size:.7rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin-bottom:.5rem}
+.stat-val{font-family:var(--font-display);font-size:2.5rem;line-height:1;color:var(--white)}
+.stat-sub{font-family:var(--font-head);font-size:.75rem;font-style:italic;color:var(--accent3);margin-top:.3rem}
+
+/* TABLES */
+.table-wrap{background:var(--card);border:1px solid var(--border);overflow:auto;margin-top:1rem}
+.data-table{width:100%;border-collapse:collapse;font-family:var(--font-head);font-size:.9rem}
+.data-table th{background:var(--bg3);padding:.9rem 1rem;text-align:left;font-size:.7rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--border)}
+.data-table td{padding:.8rem 1rem;border-bottom:1px solid rgba(139,26,26,.1);vertical-align:middle;color:var(--white)}
+.data-table tr:last-child td{border-bottom:none}
+.data-table tr:hover td{background:rgba(139,26,26,.05)}
+
+/* BADGES */
+.badge{font-family:var(--font-head);font-size:.7rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:.2rem .6rem;display:inline-block}
+.badge-green{background:rgba(46,204,113,.15);color:var(--green);border:1px solid rgba(46,204,113,.3)}
+.badge-red{background:rgba(212,38,38,.15);color:var(--accent3);border:1px solid rgba(212,38,38,.3)}
+.badge-blue{background:rgba(52,152,219,.15);color:var(--blue);border:1px solid rgba(52,152,219,.3)}
+.badge-gold{background:rgba(200,169,110,.15);color:var(--gold);border:1px solid rgba(200,169,110,.3)}
+
+/* BUTTONS */
+.btn-sm{font-family:var(--font-head);font-size:.75rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:.35rem .8rem;border:none;cursor:pointer;transition:all .2s}
+.btn-danger{background:rgba(212,38,38,.15);color:var(--accent3);border:1px solid rgba(212,38,38,.3)}
+.btn-danger:hover{background:var(--accent3);color:var(--white)}
+.btn-success{background:rgba(46,204,113,.15);color:var(--green);border:1px solid rgba(46,204,113,.3)}
+.btn-success:hover{background:var(--green);color:var(--bg)}
+.btn-primary-sm{background:var(--accent);color:var(--white)}
+.btn-primary-sm:hover{background:var(--accent3)}
+.btn-edit{background:rgba(52,152,219,.15);color:var(--blue);border:1px solid rgba(52,152,219,.3)}
+.btn-edit:hover{background:var(--blue);color:var(--white)}
+
+/* SECTION HEADER */
+.sec-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem}
+.sec-title{font-family:var(--font-display);font-size:1.8rem;letter-spacing:2px}
+
+/* FORM */
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem}
+.form-group{display:flex;flex-direction:column;gap:.4rem}
+.form-group.full{grid-column:1/-1}
+.form-label{font-family:var(--font-head);font-size:.7rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
+.form-input,.form-textarea,.form-select{background:var(--bg3);border:1px solid var(--border);color:var(--white);padding:.6rem .9rem;font-family:var(--font-body);font-size:.9rem;outline:none;transition:border .2s;width:100%}
+.form-input:focus,.form-textarea:focus,.form-select:focus{border-color:var(--accent3)}
+.form-textarea{resize:vertical;min-height:80px}
+.form-select option{background:var(--bg3)}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:500;display:none;align-items:center;justify-content:center;padding:1rem;backdrop-filter:blur(4px)}
+.modal-overlay.open{display:flex}
+.admin-modal{background:var(--bg2);border:1px solid var(--border);width:100%;max-width:600px;max-height:85vh;overflow-y:auto;padding:2rem;position:relative;animation:fadeIn .3s ease}
+@keyframes fadeIn{from{opacity:0;transform:scale(.95)}to{opacity:1;transform:scale(1)}}
+.modal-close{position:absolute;top:1rem;right:1rem;background:transparent;border:none;color:var(--muted);font-size:1.5rem;cursor:pointer}
+.modal-close:hover{color:var(--accent3)}
+.modal-title{font-family:var(--font-display);font-size:1.8rem;letter-spacing:2px;margin-bottom:1.5rem}
+
+/* LOG ITEMS */
+.log-item{display:flex;gap:1rem;padding:.7rem;border-bottom:1px solid rgba(139,26,26,.1);font-family:var(--font-head);font-size:.85rem}
+.log-time{color:var(--muted);white-space:nowrap;font-size:.75rem;min-width:120px}
+.log-type{padding:.1rem .5rem;font-size:.7rem;font-weight:700;letter-spacing:1px}
+.log-details{color:var(--white);flex:1}
+
+/* LOGIN */
+#loginScreen{position:fixed;inset:0;background:var(--bg);z-index:9999;display:flex;align-items:center;justify-content:center}
+.login-box{background:var(--bg2);border:1px solid var(--border);padding:3rem;width:360px;text-align:center}
+.login-logo{font-family:var(--font-display);font-size:2.2rem;letter-spacing:3px;margin-bottom:.5rem}
+.login-sub{font-family:var(--font-head);font-size:.85rem;font-style:italic;color:var(--muted);margin-bottom:2rem}
+.login-err{color:var(--accent3);font-family:var(--font-head);font-size:.85rem;margin-top:.5rem;display:none}
+
+/* TOAST */
+.toast{position:fixed;bottom:2rem;right:2rem;background:var(--card);border:1px solid var(--accent);padding:1rem 1.5rem;z-index:9999;font-family:var(--font-head);font-size:.9rem;transform:translateX(200%);transition:transform .3s;max-width:300px;border-left:4px solid var(--accent3)}
+.toast.show{transform:translateX(0)}
+
+/* CHART BAR */
+.mini-chart{display:flex;align-items:flex-end;gap:4px;height:60px;margin-top:.5rem}
+.chart-bar{flex:1;background:var(--accent);opacity:.7;transition:opacity .2s;position:relative;min-width:20px}
+.chart-bar:hover{opacity:1}
+.chart-bar span{position:absolute;bottom:-18px;left:50%;transform:translateX(-50%);font-size:.6rem;color:var(--muted);white-space:nowrap;font-family:var(--font-head)}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="loginScreen">
+  <div class="login-box">
+    <div class="login-logo">ADMIN <span style="color:var(--accent3)">PANEL</span></div>
+    <div class="login-sub">Course Crusher — Secure Access</div>
+    <div class="form-group" style="text-align:left;margin-bottom:1rem">
+      <label class="form-label">Email</label>
+      <input class="form-input" id="loginEmail" type="email" placeholder="admin@coursecrusher.com">
+    </div>
+    <div class="form-group" style="text-align:left;margin-bottom:1.5rem">
+      <label class="form-label">Password</label>
+      <input class="form-input" id="loginPass" type="password" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()">
+    </div>
+    <button class="btn-sm btn-primary-sm" style="width:100%;padding:.8rem;font-size:.9rem;letter-spacing:2px" onclick="doLogin()">LOGIN →</button>
+    <div class="login-err" id="loginErr">Invalid credentials</div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <div class="sb-logo">CC <span>ADMIN</span></div>
+  <div class="sb-section">Dashboard</div>
+  <button class="sb-link active" onclick="showTab('dashboard',this)"><span class="icon">📊</span> Dashboard</button>
+  <button class="sb-link" onclick="showTab('logs',this)"><span class="icon">📋</span> Logs</button>
+  <div class="sb-section">Courses</div>
+  <button class="sb-link" onclick="showTab('courses',this)"><span class="icon">📚</span> All Courses</button>
+  <button class="sb-link" onclick="showTab('purchases',this)"><span class="icon">💰</span> Purchases</button>
+  <div class="sb-section">Sellers</div>
+  <button class="sb-link" onclick="showTab('sellerreqs',this)"><span class="icon">🔔</span> Seller Requests <span class="sb-badge" id="reqBadge">0</span></button>
+  <button class="sb-link" onclick="showTab('sellers',this)"><span class="icon">👤</span> Active Sellers</button>
+  <div class="sb-section">Settings</div>
+  <button class="sb-link" onclick="showTab('settings',this)"><span class="icon">⚙️</span> Settings</button>
+  <button class="sb-link" onclick="showTab('upi',this)"><span class="icon">💳</span> UPI Manager</button>
+  <div style="margin-top:auto;padding:1rem">
+    <a href="/" class="sb-link" style="font-size:.8rem">← Back to Website</a>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+  <div class="topbar">
+    <div class="topbar-title" id="topbarTitle">DASHBOARD</div>
+    <div class="topbar-right">
+      <span class="admin-badge">ADMIN</span>
+      <button class="btn-logout" onclick="logout()">LOGOUT</button>
+    </div>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div class="content active" id="tab-dashboard">
+    <div class="stats-row" id="statsRow"></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem">
+      <div>
+        <div class="sec-title">DAILY VISITS (7 DAYS)</div>
+        <div class="table-wrap" style="padding:1.2rem">
+          <div class="mini-chart" id="visitsChart"></div>
+          <div style="height:20px"></div>
+        </div>
+      </div>
+      <div>
+        <div class="sec-title">TOP COURSES</div>
+        <div class="table-wrap">
+          <table class="data-table" id="topCoursesTable"><thead><tr><th>Course</th><th>Views</th><th>Sales</th></tr></thead><tbody></tbody></table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- COURSES -->
+  <div class="content" id="tab-courses">
+    <div class="sec-header">
+      <div class="sec-title">ALL COURSES</div>
+      <button class="btn-sm btn-primary-sm" onclick="openAddCourse()">+ ADD COURSE</button>
+    </div>
+    <div class="table-wrap">
+      <table class="data-table"><thead><tr><th>Title</th><th>Category</th><th>Price</th><th>UPI</th><th>Views</th><th>Sales</th><th>Status</th><th>Expires</th><th>Actions</th></tr></thead>
+      <tbody id="coursesTableBody"></tbody></table>
+    </div>
+  </div>
+
+  <!-- PURCHASES -->
+  <div class="content" id="tab-purchases">
+    <div class="sec-header"><div class="sec-title">ALL PURCHASES</div></div>
+    <div class="table-wrap">
+      <table class="data-table"><thead><tr><th>Date</th><th>Course</th><th>Student</th><th>Email</th><th>Phone</th><th>Amount</th><th>UPI</th></tr></thead>
+      <tbody id="purchasesBody"></tbody></table>
+    </div>
+  </div>
+
+  <!-- SELLER REQUESTS -->
+  <div class="content" id="tab-sellerreqs">
+    <div class="sec-header"><div class="sec-title">SELLER REQUESTS</div></div>
+    <div class="table-wrap">
+      <table class="data-table"><thead><tr><th>Date</th><th>Name</th><th>Course</th><th>Price</th><th>Plan</th><th>Status</th><th>Actions</th></tr></thead>
+      <tbody id="sellerReqsBody"></tbody></table>
+    </div>
+  </div>
+
+  <!-- SELLERS -->
+  <div class="content" id="tab-sellers">
+    <div class="sec-header"><div class="sec-title">ACTIVE SELLERS</div></div>
+    <div class="table-wrap">
+      <table class="data-table"><thead><tr><th>Name</th><th>Email</th><th>Course</th><th>UPI</th><th>Plan</th><th>Actions</th></tr></thead>
+      <tbody id="sellersBody"></tbody></table>
+    </div>
+  </div>
+
+  <!-- LOGS -->
+  <div class="content" id="tab-logs">
+    <div class="sec-header"><div class="sec-title">ACTIVITY LOGS</div></div>
+    <div class="table-wrap" id="logsWrap"></div>
+  </div>
+
+  <!-- SETTINGS -->
+  <div class="content" id="tab-settings">
+    <div class="sec-header"><div class="sec-title">SETTINGS</div></div>
+    <div class="table-wrap" style="padding:2rem">
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Admin Email</label><input class="form-input" id="sAdminEmail" type="email"></div>
+        <div class="form-group"><label class="form-label">Admin Password</label><input class="form-input" id="sAdminPass" type="password"></div>
+        <div class="form-group"><label class="form-label">SMTP Host</label><input class="form-input" id="sSmtpHost" placeholder="smtp.gmail.com"></div>
+        <div class="form-group"><label class="form-label">SMTP Port</label><input class="form-input" id="sSmtpPort" type="number" placeholder="587"></div>
+        <div class="form-group"><label class="form-label">SMTP User (Email)</label><input class="form-input" id="sSmtpUser" type="email"></div>
+        <div class="form-group"><label class="form-label">SMTP App Password</label><input class="form-input" id="sSmtpPass" type="password"></div>
+        <div class="form-group"><label class="form-label">Owner UPI ID</label><input class="form-input" id="sOwnerUpi" placeholder="yourname@upi"></div>
+        <div class="form-group"><label class="form-label">Service Charge (Monthly ₹)</label><input class="form-input" id="sChargeMonthly" type="number"></div>
+        <div class="form-group"><label class="form-label">Service Charge (Yearly ₹)</label><input class="form-input" id="sChargeYearly" type="number"></div>
+        <div class="form-group"><label class="form-label">Service Charge UPI</label><input class="form-input" id="sChargeUpi" placeholder="payment@upi"></div>
+      </div>
+      <button class="btn-sm btn-primary-sm" style="margin-top:1rem;padding:.7rem 2rem;font-size:.9rem" onclick="saveSettings()">SAVE SETTINGS</button>
+    </div>
+  </div>
+
+  <!-- UPI MANAGER -->
+  <div class="content" id="tab-upi">
+    <div class="sec-header"><div class="sec-title">UPI MANAGER</div></div>
+    <div class="table-wrap">
+      <table class="data-table"><thead><tr><th>Course</th><th>Current UPI</th><th>New UPI</th><th>Action</th></tr></thead>
+      <tbody id="upiTableBody"></tbody></table>
+    </div>
+  </div>
+</div>
+
+<!-- ADD/EDIT COURSE MODAL -->
+<div class="modal-overlay" id="courseFormModal">
+  <div class="admin-modal">
+    <button class="modal-close" onclick="closeModal('courseFormModal')">×</button>
+    <div class="modal-title" id="courseFormTitle">ADD COURSE</div>
+    <input type="hidden" id="editCourseId">
+    <div class="form-row">
+      <div class="form-group full"><label class="form-label">Course Title</label><input class="form-input" id="cfTitle" placeholder="Course Name"></div>
+      <div class="form-group"><label class="form-label">Category</label><input class="form-input" id="cfCategory" placeholder="Photography"></div>
+      <div class="form-group"><label class="form-label">Price (₹)</label><input class="form-input" id="cfPrice" type="number" placeholder="4999"></div>
+      <div class="form-group"><label class="form-label">Original Price (₹)</label><input class="form-input" id="cfOrigPrice" type="number" placeholder="9999"></div>
+      <div class="form-group"><label class="form-label">Duration</label><input class="form-input" id="cfDuration" placeholder="30 hrs"></div>
+      <div class="form-group"><label class="form-label">Lessons</label><input class="form-input" id="cfLessons" type="number" placeholder="100"></div>
+      <div class="form-group full"><label class="form-label">UPI ID</label><input class="form-input" id="cfUpi" placeholder="yourname@upi"></div>
+      <div class="form-group full"><label class="form-label">Description</label><textarea class="form-textarea" id="cfDesc"></textarea></div>
+      <div class="form-group full"><label class="form-label">Features (one per line)</label><textarea class="form-textarea" id="cfFeatures" placeholder="HD Videos&#10;Certificate&#10;Lifetime Access"></textarea></div>
+      <div class="form-group full"><label class="form-label">Thumbnail URL</label><input class="form-input" id="cfThumb" placeholder="https://..."></div>
+    </div>
+    <button class="btn-sm btn-primary-sm" style="width:100%;padding:.8rem;font-size:.9rem" onclick="saveCourse()">SAVE COURSE</button>
+  </div>
+</div>
+
+<script>
+const API = '';
+let adminToken = sessionStorage.getItem('adminToken');
+let allCoursesAdmin = [];
+
+// ── AUTH ──────────────────────────────────────────────────────────────────────
+async function doLogin() {
+  const email = document.getElementById('loginEmail').value;
+  const pass = document.getElementById('loginPass').value;
+  try {
+    const r = await fetch(`${API}/api/admin/login`, {
+      method: 'POST', headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({email, password: pass})
+    });
+    const d = await r.json();
+    if (d.ok) {
+      adminToken = d.token;
+      sessionStorage.setItem('adminToken', adminToken);
+      document.getElementById('loginScreen').style.display = 'none';
+      loadDashboard();
+    } else {
+      document.getElementById('loginErr').style.display = 'block';
+    }
+  } catch(e) {
+    document.getElementById('loginErr').textContent = 'Server not available';
+    document.getElementById('loginErr').style.display = 'block';
+  }
+}
+
+function logout() {
+  sessionStorage.removeItem('adminToken');
+  adminToken = null;
+  document.getElementById('loginScreen').style.display = 'flex';
+  document.getElementById('loginEmail').value = '';
+  document.getElementById('loginPass').value = '';
+}
+
+window.addEventListener('load', () => {
+  if (adminToken) {
+    document.getElementById('loginScreen').style.display = 'none';
+    loadDashboard();
+  }
+});
+
+function headers() {
+  return {'Content-Type':'application/json','X-Admin-Token': adminToken};
+}
+
+// ── TABS ──────────────────────────────────────────────────────────────────────
+function showTab(tab, btn) {
+  document.querySelectorAll('.content').forEach(c => c.classList.remove('active'));
+  document.querySelectorAll('.sb-link').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + tab).classList.add('active');
+  btn.classList.add('active');
+  document.getElementById('topbarTitle').textContent = btn.textContent.trim().toUpperCase();
+  loadTabData(tab);
+}
+
+function loadTabData(tab) {
+  if (tab === 'dashboard') loadDashboard();
+  else if (tab === 'courses') loadCoursesAdmin();
+  else if (tab === 'purchases') loadPurchases();
+  else if (tab === 'sellerreqs') loadSellerReqs();
+  else if (tab === 'sellers') loadSellers();
+  else if (tab === 'logs') loadLogs();
+  else if (tab === 'settings') loadSettings();
+  else if (tab === 'upi') loadUpiManager();
+}
+
+// ── DASHBOARD ─────────────────────────────────────────────────────────────────
+async function loadDashboard() {
+  try {
+    const r = await fetch(`${API}/api/admin/stats`, {headers: headers()});
+    const d = await r.json();
+    document.getElementById('reqBadge').textContent = d.pending_requests || 0;
+    document.getElementById('statsRow').innerHTML = `
+      <div class="stat-card"><div class="stat-label">Total Visits</div><div class="stat-val">${d.total_visits.toLocaleString()}</div><div class="stat-sub">All time</div></div>
+      <div class="stat-card"><div class="stat-label">Active Courses</div><div class="stat-val">${d.total_courses}</div><div class="stat-sub">Live on site</div></div>
+      <div class="stat-card"><div class="stat-label">Total Purchases</div><div class="stat-val">${d.total_purchases}</div><div class="stat-sub">Paid orders</div></div>
+      <div class="stat-card"><div class="stat-label">Active Sellers</div><div class="stat-val">${d.total_sellers}</div><div class="stat-sub">Registered</div></div>
+      <div class="stat-card"><div class="stat-label">Pending Requests</div><div class="stat-val" style="color:var(--gold)">${d.pending_requests}</div><div class="stat-sub">Awaiting review</div></div>
+    `;
+    // daily chart
+    const daily = d.daily_visits || {};
+    const entries = Object.entries(daily);
+    const maxVal = Math.max(...entries.map(e=>e[1]), 1);
+    document.getElementById('visitsChart').innerHTML = entries.map(([date,cnt]) => {
+      const h = Math.max((cnt/maxVal)*100, 5);
+      const label = date.slice(5);
+      return `<div class="chart-bar" style="height:${h}%" title="${date}: ${cnt} visits"><span>${label}</span></div>`;
+    }).join('');
+    // top courses
+    const courses = (d.courses || []).sort((a,b) => (b.views||0)-(a.views||0)).slice(0,5);
+    document.querySelector('#topCoursesTable tbody').innerHTML = courses.map(c =>
+      `<tr><td>${c.title}</td><td>${c.views||0}</td><td>${c.purchases||0}</td></tr>`).join('');
+    allCoursesAdmin = d.courses || [];
+  } catch(e) { console.error(e); }
+}
+
+// ── COURSES ───────────────────────────────────────────────────────────────────
+async function loadCoursesAdmin() {
+  const r = await fetch(`${API}/api/admin/courses`, {headers: headers()});
+  allCoursesAdmin = await r.json();
+  document.getElementById('coursesTableBody').innerHTML = allCoursesAdmin.map(c => `
+    <tr>
+      <td><strong>${c.title}</strong></td>
+      <td>${c.category}</td>
+      <td>₹${c.price.toLocaleString('en-IN')}</td>
+      <td style="font-size:.8rem;color:var(--muted)">${c.upi}</td>
+      <td>${c.views||0}</td>
+      <td>${c.purchases||0}</td>
+      <td><span class="badge ${c.active?'badge-green':'badge-red'}">${c.active?'LIVE':'INACTIVE'}</span></td>
+      <td style="font-size:.8rem;color:var(--muted)">${c.expires ? c.expires.slice(0,10) : '—'}</td>
+      <td>
+        <button class="btn-sm btn-edit" onclick="editCourse('${c.id}')">EDIT</button>
+        <button class="btn-sm btn-danger" onclick="deleteCourse('${c.id}')">DEL</button>
+      </td>
+    </tr>
+  `).join('');
+}
+
+function openAddCourse() {
+  document.getElementById('courseFormTitle').textContent = 'ADD COURSE';
+  document.getElementById('editCourseId').value = '';
+  ['cfTitle','cfCategory','cfPrice','cfOrigPrice','cfDuration','cfLessons','cfUpi','cfDesc','cfFeatures','cfThumb'].forEach(id => document.getElementById(id).value = '');
+  openModal('courseFormModal');
+}
+
+function editCourse(id) {
+  const c = allCoursesAdmin.find(x => x.id === id);
+  if (!c) return;
+  document.getElementById('courseFormTitle').textContent = 'EDIT COURSE';
+  document.getElementById('editCourseId').value = id;
+  document.getElementById('cfTitle').value = c.title;
+  document.getElementById('cfCategory').value = c.category;
+  document.getElementById('cfPrice').value = c.price;
+  document.getElementById('cfOrigPrice').value = c.original_price;
+  document.getElementById('cfDuration').value = c.duration;
+  document.getElementById('cfLessons').value = c.lessons;
+  document.getElementById('cfUpi').value = c.upi;
+  document.getElementById('cfDesc').value = c.description;
+  document.getElementById('cfFeatures').value = (c.features||[]).join('\n');
+  document.getElementById('cfThumb').value = c.thumbnail;
+  openModal('courseFormModal');
+}
+
+async function saveCourse() {
+  const id = document.getElementById('editCourseId').value;
+  const data = {
+    title: document.getElementById('cfTitle').value,
+    category: document.getElementById('cfCategory').value,
+    price: parseInt(document.getElementById('cfPrice').value),
+    original_price: parseInt(document.getElementById('cfOrigPrice').value),
+    duration: document.getElementById('cfDuration').value,
+    lessons: parseInt(document.getElementById('cfLessons').value),
+    upi: document.getElementById('cfUpi').value,
+    description: document.getElementById('cfDesc').value,
+    features: document.getElementById('cfFeatures').value.split('\n').filter(Boolean),
+    thumbnail: document.getElementById('cfThumb').value,
+    active: true
+  };
+  const url = id ? `${API}/api/admin/courses/${id}` : `${API}/api/admin/courses`;
+  const method = id ? 'PUT' : 'POST';
+  await fetch(url, {method, headers: headers(), body: JSON.stringify(data)});
+  closeModal('courseFormModal');
+  loadCoursesAdmin();
+  showToast(id ? 'Course updated!' : 'Course added!');
+}
+
+async function deleteCourse(id) {
+  if (!confirm('Delete this course?')) return;
+  await fetch(`${API}/api/admin/courses/${id}`, {method:'DELETE', headers: headers()});
+  loadCoursesAdmin();
+  showToast('Course deleted.');
+}
+
+// ── PURCHASES ─────────────────────────────────────────────────────────────────
+async function loadPurchases() {
+  const r = await fetch(`${API}/api/admin/purchases`, {headers: headers()});
+  const purchases = await r.json();
+  document.getElementById('purchasesBody').innerHTML = purchases.map(p => `
+    <tr>
+      <td style="font-size:.8rem;color:var(--muted)">${p.time.slice(0,10)}</td>
+      <td>${p.course_title}</td>
+      <td>${p.name}</td>
+      <td style="font-size:.8rem">${p.email}</td>
+      <td>${p.phone}</td>
+      <td style="color:var(--green)">₹${p.amount.toLocaleString('en-IN')}</td>
+      <td style="font-size:.8rem;color:var(--muted)">${p.upi}</td>
+    </tr>
+  `).join('') || '<tr><td colspan="7" style="color:var(--muted);text-align:center;padding:2rem">No purchases yet</td></tr>';
+}
+
+// ── SELLER REQUESTS ───────────────────────────────────────────────────────────
+async function loadSellerReqs() {
+  const r = await fetch(`${API}/api/admin/seller-requests`, {headers: headers()});
+  const reqs = await r.json();
+  document.getElementById('sellerReqsBody').innerHTML = reqs.map(req => `
+    <tr>
+      <td style="font-size:.8rem;color:var(--muted)">${req.time.slice(0,10)}</td>
+      <td>${req.name}<br><span style="font-size:.75rem;color:var(--muted)">${req.email}</span></td>
+      <td>${req.course_name}</td>
+      <td>₹${req.course_price}</td>
+      <td><span class="badge badge-blue">${(req.plan||'monthly').toUpperCase()}</span></td>
+      <td><span class="badge ${req.status==='approved'?'badge-green':req.status==='rejected'?'badge-red':'badge-gold'}">${req.status.toUpperCase()}</span></td>
+      <td>
+        ${req.status==='pending' ? `
+          <button class="btn-sm btn-success" onclick="approveReq('${req.id}')">APPROVE</button>
+          <button class="btn-sm btn-danger" onclick="rejectReq('${req.id}')">REJECT</button>
+        ` : '—'}
+      </td>
+    </tr>
+  `).join('') || '<tr><td colspan="7" style="color:var(--muted);text-align:center;padding:2rem">No requests</td></tr>';
+}
+
+async function approveReq(id) {
+  if (!confirm('Approve this seller and activate their course?')) return;
+  await fetch(`${API}/api/admin/seller-requests/${id}/approve`, {method:'POST', headers: headers()});
+  loadSellerReqs();
+  showToast('Seller approved! Course is now live.');
+}
+
+async function rejectReq(id) {
+  if (!confirm('Reject this request?')) return;
+  await fetch(`${API}/api/admin/seller-requests/${id}/reject`, {method:'POST', headers: headers()});
+  loadSellerReqs();
+  showToast('Request rejected.');
+}
+
+// ── SELLERS ───────────────────────────────────────────────────────────────────
+async function loadSellers() {
+  const r = await fetch(`${API}/api/admin/sellers`, {headers: headers()});
+  const sellers = await r.json();
+  document.getElementById('sellersBody').innerHTML = sellers.map(s => `
+    <tr>
+      <td>${s.name}</td>
+      <td style="font-size:.8rem">${s.email}</td>
+      <td>${s.course_name}</td>
+      <td style="font-size:.8rem;color:var(--muted)">${s.upi}</td>
+      <td><span class="badge badge-blue">${(s.plan||'monthly').toUpperCase()}</span></td>
+      <td><button class="btn-sm btn-danger" onclick="showToast('Contact admin@coursecrusher.com to remove a seller')">REMOVE</button></td>
+    </tr>
+  `).join('') || '<tr><td colspan="6" style="color:var(--muted);text-align:center;padding:2rem">No active sellers</td></tr>';
+}
+
+// ── LOGS ──────────────────────────────────────────────────────────────────────
+async function loadLogs() {
+  const r = await fetch(`${API}/api/admin/logs`, {headers: headers()});
+  const logs = await r.json();
+  const colors = {purchase:'badge-green',seller_request:'badge-gold',seller_approved:'badge-blue',course_added:'badge-blue',course_deleted:'badge-red',course_expired:'badge-red',settings_updated:'badge-blue'};
+  document.getElementById('logsWrap').innerHTML = (logs.length ? logs : [{type:'info',time:new Date().toISOString(),details:'No logs yet'}]).map(l => `
+    <div class="log-item">
+      <span class="log-time">${l.time.slice(0,16).replace('T',' ')}</span>
+      <span class="badge ${colors[l.type]||'badge-blue'} log-type">${l.type}</span>
+      <span class="log-details">${l.details}</span>
+    </div>
+  `).join('');
+}
+
+// ── SETTINGS ─────────────────────────────────────────────────────────────────
+async function loadSettings() {
+  const r = await fetch(`${API}/api/admin/settings`, {headers: headers()});
+  const s = await r.json();
+  document.getElementById('sAdminEmail').value = s.admin_email || '';
+  document.getElementById('sAdminPass').value = s.admin_pass || '';
+  document.getElementById('sSmtpHost').value = s.smtp_host || 'smtp.gmail.com';
+  document.getElementById('sSmtpPort').value = s.smtp_port || 587;
+  document.getElementById('sSmtpUser').value = s.smtp_user || '';
+  document.getElementById('sSmtpPass').value = s.smtp_pass || '';
+  document.getElementById('sOwnerUpi').value = s.owner_upi || '';
+  document.getElementById('sChargeMonthly').value = s.service_charge_monthly || 299;
+  document.getElementById('sChargeYearly').value = s.service_charge_yearly || 2499;
+  document.getElementById('sChargeUpi').value = s.service_charge_upi || '';
+}
+
+async function saveSettings() {
+  const data = {
+    admin_email: document.getElementById('sAdminEmail').value,
+    admin_pass: document.getElementById('sAdminPass').value,
+    smtp_host: document.getElementById('sSmtpHost').value,
+    smtp_port: parseInt(document.getElementById('sSmtpPort').value),
+    smtp_user: document.getElementById('sSmtpUser').value,
+    smtp_pass: document.getElementById('sSmtpPass').value,
+    owner_upi: document.getElementById('sOwnerUpi').value,
+    service_charge_monthly: parseInt(document.getElementById('sChargeMonthly').value),
+    service_charge_yearly: parseInt(document.getElementById('sChargeYearly').value),
+    service_charge_upi: document.getElementById('sChargeUpi').value
+  };
+  await fetch(`${API}/api/admin/settings`, {method:'PUT', headers: headers(), body: JSON.stringify(data)});
+  showToast('Settings saved!');
+}
+
+// ── UPI MANAGER ───────────────────────────────────────────────────────────────
+async function loadUpiManager() {
+  const r = await fetch(`${API}/api/admin/courses`, {headers: headers()});
+  const courses = await r.json();
+  document.getElementById('upiTableBody').innerHTML = courses.map(c => `
+    <tr>
+      <td>${c.title}</td>
+      <td style="color:var(--muted);font-size:.85rem">${c.upi}</td>
+      <td><input class="form-input" id="upi_${c.id}" value="${c.upi}" placeholder="newupi@upi" style="width:180px;padding:.4rem .7rem"></td>
+      <td><button class="btn-sm btn-edit" onclick="updateCourseUpi('${c.id}')">UPDATE</button></td>
+    </tr>
+  `).join('');
+}
+
+async function updateCourseUpi(id) {
+  const newUpi = document.getElementById('upi_' + id).value.trim();
+  if (!newUpi) { showToast('Enter a valid UPI ID'); return; }
+  await fetch(`${API}/api/admin/courses/${id}`, {
+    method: 'PUT', headers: headers(), body: JSON.stringify({upi: newUpi})
+  });
+  showToast('UPI updated!');
+  loadUpiManager();
+}
+
+// ── UTILS ─────────────────────────────────────────────────────────────────────
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+document.querySelectorAll('.modal-overlay').forEach(o => o.addEventListener('click', e => { if(e.target===o) closeModal(o.id); }));
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+</script>
+</body>
+</html>
